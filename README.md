@@ -6,7 +6,7 @@ Dessa APIer används i projektet, applikationsanvändaren i WSO2 måste prenumer
 
 | API               | Version |
 | ----------------- | ------: |
-| SupportManagement |    10.7 |
+| SupportManagement |    19.0 |
 | Citizen           |     3.0 |
 | Employee          |     2.0 |
 | SimulatorServer   |     2.0 |

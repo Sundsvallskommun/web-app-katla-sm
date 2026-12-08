@@ -17,7 +17,7 @@ vi.mock('axios', () => ({
 }));
 
 const GROUP_ID = '0b9f6c3e-5d2a-4c1b-9e8f-7a6b5c4d3e2f';
-const SUPPORTMANAGEMENT_URL = 'supportmanagement-sprint/17.0/2281/test/errands/errand-1';
+const SUPPORTMANAGEMENT_URL = 'supportmanagement/19.0/2281/test/errands/errand-1';
 const EMPLOYEE_URL = 'employee/2.0/2281/portalpersondata/personal/rapportor';
 
 const browserRequest = (headers: Record<string, string> = {}) => ({ headers, session: { user: { username: 'rapportor' } } });

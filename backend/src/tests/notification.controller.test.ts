@@ -81,7 +81,7 @@ describe('notifications', () => {
     ]);
     expect(getSpy).toHaveBeenCalledTimes(2);
     const [config] = getSpy.mock.calls[0] ?? [];
-    expect(config?.url).toBe('supportmanagement-sprint/17.0/2281/test/notifications/adAccount/rapportor');
+    expect(config?.url).toBe('supportmanagement/19.0/2281/test/notifications/adAccount/rapportor');
     expect(config?.params).toEqual({ page: 0, size: 100, sort: 'created,desc' });
   });
 
@@ -139,7 +139,7 @@ describe('acknowledging notifications', () => {
       .expect(200);
 
     expect(response.body).toEqual({ acknowledged: [OWN_READ, OWN_NEW], failed: [FOREIGN] });
-    expect(acknowledgedUrls(putSpy)).toEqual([`supportmanagement-sprint/17.0/2281/test/notifications/${OWN_NEW}/acknowledge`]);
+    expect(acknowledgedUrls(putSpy)).toEqual([`supportmanagement/19.0/2281/test/notifications/${OWN_NEW}/acknowledge`]);
     expect(putSpy).toHaveBeenCalledWith(expect.objectContaining({ notifySubscribers: false }), expect.anything());
   });
 
@@ -176,7 +176,7 @@ describe('acknowledging notifications', () => {
     const response = await request(app).put('/api/supportmanagement/errand/errand-1/notifications/acknowledge').expect(200);
 
     expect(response.body).toEqual({ acknowledged: [OWN_NEW], failed: [] });
-    expect(acknowledgedUrls(putSpy)).toEqual([`supportmanagement-sprint/17.0/2281/test/notifications/${OWN_NEW}/acknowledge`]);
+    expect(acknowledgedUrls(putSpy)).toEqual([`supportmanagement/19.0/2281/test/notifications/${OWN_NEW}/acknowledge`]);
     expect(putSpy).toHaveBeenCalledWith(expect.objectContaining({ notifySubscribers: false }), expect.anything());
   });
 
